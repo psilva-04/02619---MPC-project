@@ -11,7 +11,7 @@ end
 P = (P + P')/2;
 
 % Measurement update (Lecture 6)
-C = [diag(1./(p(12)*p(5:8))), zeros(4,2)];
+C = [diag(1./(p(12)*p(5:6))), zeros(2,4)];
 yhat = FourTankSensors(xhat(1:4),p);
 e = y - yhat;
 Re = C*P*C' + R;
@@ -28,7 +28,7 @@ P = reshape(w(7:end),6,6);
 [f,G] = FourTankSDE(t,xhat,u,Fbar,aF,sigmaOU,p,'ou');
 
 % Use the Problem 5 Jacobian at the current estimated heights.
-h = FourTankSensors(xhat(1:4),p);
+h = xhat(1:4)./(p(12)*p(5:8));
 lambda = p(1:4)./p(5:8).*sqrt(p(11)./(2*h));
 
 A4 = [

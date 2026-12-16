@@ -35,7 +35,7 @@ XA(:,1) = [
 
 %% Measurements and controlled outputs
 
-Y = zeros(4,N+1);
+Y = zeros(2,N+1);
 Z = zeros(2,N+1);
 
 Lv = chol(R,'lower');
@@ -46,7 +46,7 @@ Lv = chol(R,'lower');
 x = XA(1:4,1);
 
 Y(:,1) = FourTankSensors(x,p) ...
-       + Lv*randn(4,1);
+       + Lv*randn(2,1);
 
 Z(:,1) = FourTankOutputs(x,p);
 
@@ -104,7 +104,7 @@ for k = 1:N
     x = XA(1:4,iSample);
 
     Y(:,k+1) = FourTankSensors(x,p) ...
-             + Lv*randn(4,1);
+             + Lv*randn(2,1);
 
     Z(:,k+1) = FourTankOutputs(x,p);
 
