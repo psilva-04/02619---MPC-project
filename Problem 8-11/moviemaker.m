@@ -3,11 +3,11 @@ clear; close all; clc;
 
 %% --- 1. Settings (change these to animate P8, P9, P10 or P4/P5) ---
 modelName   = 'P5';          % 'P4' or 'P5'
-ctrlProblem = 10;            % 8 (unconstrained), 9 (input), 10 (soft output)
+ctrlProblem = 9;            % 8 (unconstrained), 9 (input), 10 (soft output)
 plantType   = 'nonlinear';   % 'linear' or 'nonlinear'
 setpoint    = [-15; -15];     % Tank 1 & 2 target deviations [cm]
 outFile     = sprintf('mpc_movie_P%d_%s_%s.mp4', ctrlProblem, modelName, plantType);
-fps         = 60;            % 300 samples / 15 fps = 20-second movie
+fps         = 15;            % 300 samples / 15 fps = 20-second movie
 
 settings.horizon     = 50;   % 200 s horizon (Ts = 4 s)
 settings.pumpMax     = 500;
